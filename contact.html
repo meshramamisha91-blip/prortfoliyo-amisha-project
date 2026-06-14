@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Contact | Amisha</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<nav>
+
+<h2 class="logo">Amisha Meshram</h2>
+
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="projects.html">Projects</a></li>
+<li><a href="skills.html">Skills</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+
+</nav>
+
+
+<section class="contact-section">
+
+<h1>Contact Me</h1>
+
+<p class="contact-text">
+Feel free to contact me for data analysis projects or collaboration.
+</p>
+
+
+<div class="contact-container">
+
+
+<div class="contact-info">
+
+<h3>Email</h3>
+<p>meshramamisha91@gmail.com</p>
+
+<h3>LinkedIn</h3>
+<a href="https://linkedin.com" target="_blank">linkedin.com/amisha</a>
+
+<h3>GitHub</h3>
+<a href="https://github.com/meshramamisha91-blip" target="_blank">
+meshramamisha91-blip
+</a>
+
+</div>
+
+
+<div class="contact-form">
+
+<form id="contactForm">
+
+<input type="text" name="from_name" placeholder="Your Name" required>
+
+<input type="email" name="from_email" placeholder="Your Email" required>
+
+<textarea name="message" placeholder="Your Message" required></textarea>
+
+
+<button type="submit" id="sendBtn">
+
+<span id="btnText">Send Message</span>
+
+<div id="loader" class="spinner"></div>
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+<div id="successPopup" class="popup">
+
+<div class="popup-box">
+
+<h2>Message Sent ✅</h2>
+
+<p>Your message has been sent successfully.</p>
+
+<button onclick="closePopup()">OK</button>
+
+</div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+emailjs.init("LRg_kQn_llQ_HTo5W");
+})();
+</script>
+
+
+
+<script>
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const btnText = document.getElementById("btnText");
+const loader = document.getElementById("loader");
+const button = document.getElementById("sendBtn");
+
+btnText.style.display = "none";
+loader.style.display = "inline-block";
+
+button.disabled = true;
+
+emailjs.sendForm(
+"service_5padp3b",
+"template_fpy120a",
+this
+).then(function(){
+
+setTimeout(function(){
+
+loader.style.display = "none";
+btnText.style.display = "inline";
+button.disabled = false;
+
+alert("✅ Message sent successfully!");
+
+form.reset();
+
+},1000);
+
+},
+function(error){
+
+loader.style.display = "none";
+btnText.style.display = "inline";
+button.disabled = false;
+
+alert("❌ Failed to send message");
+
+});
+
+});
+
+</script>
+
+
+</body>
+</html>
